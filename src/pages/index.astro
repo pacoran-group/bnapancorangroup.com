@@ -15,7 +15,7 @@ const jsonLd = [
     '@context': 'https://schema.org',
     '@type': 'TouristAttraction',
     name: site.name,
-    alternateName: site.shortName,
+    alternateName: [site.shortName, site.formerName],
     description: site.description,
     url: site.url,
     image: new URL(img('hero'), site.url).href,
@@ -54,7 +54,9 @@ const jsonLd = [
       <div class="absolute inset-0 bg-gradient-to-t from-night via-night/60 to-night/30"></div>
     </div>
     <div class="relative z-10 container-main w-full pb-20 md:pb-28 pt-36">
-      <span class="chip">{site.status} · {site.location}</span>
+      <a href="/grand-opening" class="chip hover:border-glow transition-colors" data-cta="grand-opening-hero">
+        🎉 {site.status} · {site.location} <span aria-hidden="true">→</span>
+      </a>
       <h1 class="mt-6 text-5xl md:text-7xl lg:text-8xl font-extrabold leading-[1.03] max-w-5xl">
         Banyuwangi <span class="glow-text">Nature Adventure</span>
       </h1>
@@ -62,8 +64,8 @@ const jsonLd = [
         {site.tagline}. Taman rekreasi alam & gaya hidup di Genteng, dari Playland ber-AC dan waterpark di siang hari hingga taman cahaya saat malam.
       </p>
       <div class="mt-10 flex flex-col sm:flex-row gap-4">
-        <a href={waLinks.info} target="_blank" rel="noopener noreferrer" data-wa="hero" class="btn-primary">Info & Reservasi via WhatsApp</a>
-        <a href="#zona" class="btn-ghost">Jelajahi Zona</a>
+        <a href="/grand-opening" data-cta="grand-opening-hero-btn" class="btn-primary">Grand Opening 20 Desember</a>
+        <a href={waLinks.info} target="_blank" rel="noopener noreferrer" data-wa="hero" class="btn-ghost">Info & Reservasi via WhatsApp</a>
       </div>
     </div>
     <p class="absolute bottom-4 left-4 md:left-auto md:right-24 z-10 text-[10px] uppercase tracking-[0.2em] text-white/50">Ilustrasi konsep</p>
@@ -288,7 +290,7 @@ const jsonLd = [
           <li><strong class="text-white">±10 menit</strong> dari Stasiun Kalisetail (Blambangan Ekspres, Wijayakusuma, Mutiara Timur).</li>
           <li>Parkir terintegrasi untuk mobil dan bus rombongan. <a href={waLinks.rombongan} target="_blank" rel="noopener noreferrer" data-wa="rombongan" class="text-glow underline underline-offset-4">Tanya paket rombongan</a></li>
         </ul>
-        <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer" class="btn-ghost mt-8 reveal reveal-delay-3">Buka di Google Maps</a>
+        <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer" data-maps="info" class="btn-ghost mt-8 reveal reveal-delay-3">Buka di Google Maps</a>
       </div>
       <div class="rounded-3xl overflow-hidden border border-white/10 reveal reveal-delay-1">
         <img src={img('gerbang')} alt="Ilustrasi gerbang masuk Banyuwangi Nature Adventure bertuliskan Welcome to Banyuwangi, The Sunrise of Java" class="w-full" loading="lazy" width="1600" height="893" />
@@ -322,7 +324,7 @@ const jsonLd = [
     </div>
     <div class="relative container-main max-w-3xl text-center">
       <h2 class="text-3xl md:text-5xl reveal">Jadi yang pertama merasakan<br /><span class="glow-text">Banyuwangi Nature Adventure</span></h2>
-      <p class="mt-6 text-white/75 reveal reveal-delay-1">Kami kabari tanggal soft opening, harga tiket, dan promo pembukaan lewat WhatsApp.</p>
+      <p class="mt-6 text-white/75 reveal reveal-delay-1">Grand opening Minggu, 20 Desember 2026. Kami kabari harga tiket dan promo pembukaan lewat WhatsApp.</p>
       <a href={waLinks.info} target="_blank" rel="noopener noreferrer" data-wa="cta-akhir" class="btn-primary mt-10">Kabari Saya via WhatsApp</a>
     </div>
   </section>

@@ -1,0 +1,193 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site, waLinks, img, grandOpening as go, zonesDay, zonesNight } from '../data/bna';
+
+const abs = (p: string) => new URL(p, site.url).href;
+
+const highlights = [...zonesDay, ...zonesNight.slice(0, 3)];
+
+const address = {
+  '@type': 'PostalAddress',
+  addressLocality: 'Genteng',
+  addressRegion: 'Jawa Timur',
+  addressCountry: 'ID',
+};
+
+const eventLd: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'Event',
+  name: go.title,
+  description: `Grand opening ${site.name} (sebelumnya ${site.formerName}) di Genteng, Banyuwangi: Playland ber-AC, Kawah Ijen Blue Fire Waterpark, taman cahaya malam, dan kuliner.`,
+  startDate: go.start,
+  endDate: go.end,
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  location: { '@type': 'Place', name: site.name, address },
+  image: [abs('/images/hero.webp'), abs('/images/aerial.webp'), abs('/images/kawah-ijen-waterpark.webp')],
+  organizer: { '@type': 'Organization', name: site.name, url: site.url },
+};
+if (go.ticketPrice > 0) {
+  eventLd.offers = {
+    '@type': 'Offer',
+    url: abs('/grand-opening/'),
+    price: go.ticketPrice,
+    priceCurrency: 'IDR',
+    availability: 'https://schema.org/InStock',
+  };
+}
+---
+
+<Layout
+  title="Grand Opening Banyuwangi Nature Adventure, 20 Desember 2026 | Genteng, Banyuwangi"
+  description={`Grand opening Banyuwangi Nature Adventure (dulu Banyuwangi Night Amazing) ${go.dateDisplay}, ${go.timeDisplay} di Genteng, Banyuwangi. Waterpark, Playland ber-AC, taman cahaya, dan promo pembukaan.`}
+  image="/images/hero.webp"
+  jsonLd={eventLd}
+>
+  <!-- ============ HERO ============ -->
+  <section class="relative min-h-[100svh] flex items-end overflow-hidden">
+    <div class="absolute inset-0">
+      <img src={img('hero')} alt="Ilustrasi suasana malam Banyuwangi Nature Adventure" class="w-full h-full object-cover animate-slow-zoom" loading="eager" fetchpriority="high" width="1600" height="900" />
+      <div class="absolute inset-0 bg-gradient-to-t from-night via-night/70 to-night/30"></div>
+    </div>
+    <div class="relative z-10 container-main w-full pb-20 md:pb-28 pt-36">
+      <span class="chip">🎉 Grand Opening · {site.location}</span>
+      <h1 class="mt-6 text-4xl md:text-6xl lg:text-7xl font-extrabold leading-[1.05] max-w-5xl">
+        Grand Opening <span class="glow-text">Banyuwangi Nature Adventure</span>
+      </h1>
+      <p class="mt-6 text-xl md:text-3xl font-semibold text-white">{go.dateDisplay}</p>
+      <p class="mt-1 text-lg md:text-xl text-white/80">{go.timeDisplay} · {site.location}</p>
+
+      <div id="countdown" class="mt-8 hidden" aria-live="polite">
+        <div class="inline-grid grid-cols-4 gap-3 md:gap-4">
+          {['hari', 'jam', 'menit', 'detik'].map((u) => (
+            <div class="card px-3 py-3 md:px-5 md:py-4 text-center min-w-[4.25rem]">
+              <span class="block text-2xl md:text-4xl font-bold text-white tabular-nums" data-unit={u}>–</span>
+              <span class="block text-[10px] uppercase tracking-[0.2em] text-glow/80">{u}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="mt-10 flex flex-col sm:flex-row gap-4">
+        <a href={waLinks.grandOpening} target="_blank" rel="noopener noreferrer" data-wa="grand-opening-hero" class="btn-primary">Daftar & Info Tiket via WhatsApp</a>
+        <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer" data-maps="grand-opening-hero" class="btn-ghost">Petunjuk Arah</a>
+      </div>
+    </div>
+    <p class="absolute bottom-4 left-4 md:left-auto md:right-24 z-10 text-[10px] uppercase tracking-[0.2em] text-white/50">Ilustrasi konsep</p>
+  </section>
+
+  <!-- ============ TENTANG ============ -->
+  <section class="section-padding">
+    <div class="container-main max-w-3xl">
+      <span class="eyebrow reveal">Wajah baru</span>
+      <h2 class="mt-4 text-3xl md:text-5xl reveal reveal-delay-1">Dulu Banyuwangi Night Amazing, kini <span class="glow-text">Nature Adventure</span></h2>
+      <p class="mt-6 text-white/75 md:text-lg reveal reveal-delay-2">
+        Kawasan yang sebelumnya dikenal sebagai <strong class="text-white">{site.formerName}</strong> kini dibuka kembali dengan konsep
+        yang sepenuhnya baru: <em>Hybrid Eco-Lifestyle Park</em> untuk dinikmati siang dan malam. Rayakan pembukaannya bersama kami
+        pada <strong class="text-white">{go.dateDisplay}</strong>.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ RUNDOWN & PROMO ============ -->
+  <section class="section-padding bg-night-2">
+    <div class="container-main grid lg:grid-cols-2 gap-12">
+      <div>
+        <span class="eyebrow reveal">Rundown</span>
+        <h2 class="mt-4 text-3xl md:text-4xl reveal reveal-delay-1">Acara hari H</h2>
+        {go.rundown.length > 0 ? (
+          <ol class="mt-8 grid gap-4">
+            {go.rundown.map((r) => (
+              <li class="card p-5 flex gap-5">
+                <span class="text-glow font-semibold tabular-nums shrink-0 w-16">{r.time}</span>
+                <span class="text-white/85">{r.what}</span>
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <p class="mt-8 text-white/70">Rundown lengkap segera diumumkan. Hubungi kami lewat WhatsApp agar dikabari lebih dulu.</p>
+        )}
+      </div>
+      <div>
+        <span class="eyebrow reveal">Promo Pembukaan</span>
+        <h2 class="mt-4 text-3xl md:text-4xl reveal reveal-delay-1">Khusus grand opening</h2>
+        {go.promos.length > 0 ? (
+          <ul class="mt-8 grid gap-4">
+            {go.promos.map((p) => (
+              <li class="flex gap-3 text-white/85"><span class="text-glow" aria-hidden="true">✓</span>{p}</li>
+            ))}
+          </ul>
+        ) : (
+          <p class="mt-8 text-white/70">Harga tiket dan promo pembukaan segera diumumkan lewat WhatsApp dan media sosial kami.</p>
+        )}
+        <a href={waLinks.grandOpening} target="_blank" rel="noopener noreferrer" data-wa="grand-opening-promo" class="btn-primary mt-8">Kabari Saya Promonya</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SOROTAN ============ -->
+  <section class="section-padding">
+    <div class="container-main">
+      <div class="text-center max-w-2xl mx-auto">
+        <span class="eyebrow reveal">Yang bisa dinikmati</span>
+        <h2 class="mt-4 text-3xl md:text-5xl reveal reveal-delay-1">Main seharian, terpukau saat malam</h2>
+      </div>
+      <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {highlights.map((z) => (
+          <article class="card">
+            <div class:list={['aspect-[16/10] overflow-hidden', z.contain && 'bg-black']}>
+              <img src={z.image} alt={`Ilustrasi ${z.title}`} class:list={['w-full h-full', z.contain ? 'object-contain' : 'object-cover']} loading="lazy" />
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl">{z.title}</h3>
+              <p class="mt-2 text-sm text-white/70">{z.desc}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div class="mt-10 text-center">
+        <a href="/#zona" class="btn-ghost">Lihat semua zona →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LOKASI & CTA ============ -->
+  <section class="relative section-padding overflow-hidden">
+    <div class="absolute inset-0">
+      <img src={img('gerbang')} alt="" class="w-full h-full object-cover opacity-30" loading="lazy" />
+      <div class="absolute inset-0 bg-night/75"></div>
+    </div>
+    <div class="relative container-main max-w-3xl text-center">
+      <h2 class="text-3xl md:text-5xl reveal">Sampai jumpa di <span class="glow-text">Genteng</span></h2>
+      <p class="mt-6 text-white/80 reveal reveal-delay-1">
+        {go.dateDisplay} · {go.timeDisplay}<br />
+        Kecamatan Genteng, Banyuwangi. ±10 menit dari Stasiun Kalisetail, parkir untuk mobil dan bus rombongan.
+      </p>
+      <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
+        <a href={waLinks.grandOpening} target="_blank" rel="noopener noreferrer" data-wa="grand-opening-cta" class="btn-primary">Daftar via WhatsApp</a>
+        <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer" data-maps="grand-opening-cta" class="btn-ghost">Buka di Google Maps</a>
+      </div>
+      <p class="mt-6 text-sm text-white/60">Datang rombongan? <a href={waLinks.rombongan} target="_blank" rel="noopener noreferrer" data-wa="grand-opening-rombongan" class="text-glow underline underline-offset-4">Tanya paket rombongan</a></p>
+    </div>
+  </section>
+</Layout>
+
+<script define:vars={{ start: go.start }}>
+  // Hitung mundur ke grand opening; disembunyikan otomatis setelah acara dimulai
+  const box = document.getElementById('countdown');
+  const target = new Date(start).getTime();
+  const cells = {};
+  box.querySelectorAll('[data-unit]').forEach((el) => (cells[el.dataset.unit] = el));
+  const tick = () => {
+    const ms = target - Date.now();
+    if (ms <= 0) { box.classList.add('hidden'); return false; }
+    const s = Math.floor(ms / 1000);
+    cells.hari.textContent = Math.floor(s / 86400);
+    cells.jam.textContent = String(Math.floor((s % 86400) / 3600)).padStart(2, '0');
+    cells.menit.textContent = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+    cells.detik.textContent = String(s % 60).padStart(2, '0');
+    box.classList.remove('hidden');
+    return true;
+  };
+  if (tick()) { const id = setInterval(() => { if (!tick()) clearInterval(id); }, 1000); }
+</script>

@@ -21,6 +21,7 @@ const ogImage = new URL(image, site.url).href;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 
 const nav = [
+  { name: 'Grand Opening', href: '/grand-opening' },
   { name: 'Wahana', href: '/#zona' },
   { name: 'Peta', href: '/#peta' },
   { name: 'Serial Lumi', href: '/lumi' },
@@ -80,25 +81,25 @@ const nav = [
       <div class="container-main flex items-center justify-between h-20">
         <a href="/" class="flex items-center gap-3 text-white" aria-label={`${site.name}, beranda`}>
           <img src="/images/logo-bna-white.webp" alt="Logo BNA" class="h-11 w-auto" width="410" height="240" />
-          <span class="hidden sm:flex flex-col leading-tight border-l border-white/20 pl-3">
+          <span class="hidden sm:flex lg:hidden xl:flex flex-col leading-tight border-l border-white/20 pl-3">
             <span class="text-sm font-bold">Banyuwangi Nature Adventure</span>
             <span class="text-[10px] uppercase tracking-[0.2em] text-white/60">by Pancoran Group</span>
           </span>
         </a>
 
-        <nav class="hidden lg:flex items-center gap-8" aria-label="Navigasi utama">
+        <nav class="hidden lg:flex items-center gap-5 xl:gap-8" aria-label="Navigasi utama">
           {nav.map((n) => (
             <a
               href={n.href}
               class:list={[
-                'text-[12px] uppercase tracking-[0.16em] font-semibold transition-colors hover:text-glow',
+                'text-[11px] xl:text-[12px] uppercase tracking-[0.12em] xl:tracking-[0.16em] font-semibold whitespace-nowrap transition-colors hover:text-glow',
                 path === n.href ? 'text-glow' : 'text-white/85',
               ]}
             >
               {n.name}
             </a>
           ))}
-          <a href={waLinks.info} target="_blank" rel="noopener noreferrer" data-wa="header" class="btn-primary !py-3 !px-5">Hubungi Kami</a>
+          <a href={waLinks.info} target="_blank" rel="noopener noreferrer" data-wa="header" class="btn-primary !py-3 !px-5 whitespace-nowrap">Hubungi Kami</a>
         </nav>
 
         <button
@@ -150,7 +151,7 @@ const nav = [
           <ul class="mt-4 grid gap-2 text-sm text-white/70">
             <li><a href={waLinks.info} target="_blank" rel="noopener noreferrer" data-wa="footer" class="hover:text-glow">WhatsApp {site.whatsappDisplay}</a></li>
             <li><a href={`mailto:${site.email}`} class="hover:text-glow">{site.email}</a></li>
-            <li><a href={site.mapsUrl} target="_blank" rel="noopener noreferrer" class="hover:text-glow">{site.location}</a></li>
+            <li><a href={site.mapsUrl} target="_blank" rel="noopener noreferrer" data-maps="footer" class="hover:text-glow">{site.location}</a></li>
           </ul>
         </div>
       </div>
@@ -207,6 +208,20 @@ const nav = [
       document.querySelectorAll<HTMLAnchorElement>('[data-wa]').forEach((a) =>
         a.addEventListener('click', () =>
           ((window as any).dataLayer ||= []).push({ event: 'whatsapp_click', brand: 'bna', placement: a.dataset.wa })
+        )
+      );
+
+      // GTM: klik "petunjuk arah" ke Google Maps (event 'directions_click')
+      document.querySelectorAll<HTMLAnchorElement>('[data-maps]').forEach((a) =>
+        a.addEventListener('click', () =>
+          ((window as any).dataLayer ||= []).push({ event: 'directions_click', brand: 'bna', placement: a.dataset.maps })
+        )
+      );
+
+      // GTM: klik tombol menuju halaman grand opening (event 'grand_opening_click')
+      document.querySelectorAll<HTMLAnchorElement>('[data-cta]').forEach((a) =>
+        a.addEventListener('click', () =>
+          ((window as any).dataLayer ||= []).push({ event: 'grand_opening_click', brand: 'bna', placement: a.dataset.cta })
         )
       );
     </script>

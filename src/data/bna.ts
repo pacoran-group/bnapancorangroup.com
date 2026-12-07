@@ -7,12 +7,14 @@
 export const site = {
   name: 'Banyuwangi Nature Adventure',
   shortName: 'BNA',
+  // Nama lama di Google Maps & pencarian; dipakai di schema agar Google menghubungkan keduanya
+  formerName: 'Banyuwangi Night Amazing',
   tagline: 'Main seharian, terpukau saat malam',
   description:
     'Hybrid Eco-Lifestyle Park di Genteng, Banyuwangi: Playland ber-AC, Kawah Ijen Blue Fire Waterpark, taman cahaya malam, kuliner bernuansa Osing, dan venue acara.',
   url: 'https://bnapancorangroup.com',
   location: 'Genteng, Banyuwangi',
-  status: 'Soft Opening · Q4 2026',
+  status: 'Grand Opening · 20 Desember 2026',
   parent: { name: 'Pancoran Group', url: 'https://www.pancorangroup.com' },
   email: 'info@pancorangroup.com',
   // Nomor WhatsApp layanan pelanggan (format internasional tanpa +)
@@ -32,6 +34,28 @@ export const waLinks = {
   venue: wa('Halo, saya ingin menanyakan sewa venue di Banyuwangi Nature Adventure untuk acara saya.'),
   tenant: wa('Halo, saya tertarik menjadi tenant F&B di Banyuwangi Nature Adventure. Mohon info unit yang tersedia.'),
   rombongan: wa('Halo, saya ingin menanyakan paket kunjungan rombongan ke Banyuwangi Nature Adventure.'),
+  grandOpening: wa('Halo, saya ingin datang ke Grand Opening Banyuwangi Nature Adventure tanggal 20 Desember 2026. Mohon info tiket & promonya.'),
+};
+
+/* ============================================
+   GRAND OPENING — halaman /grand-opening
+   Isi `rundown`, `promos`, dan `ticketPrice` begitu sudah final.
+   Bagian yang masih kosong otomatis tampil "segera diumumkan".
+   ============================================ */
+
+export const grandOpening = {
+  title: 'Grand Opening Banyuwangi Nature Adventure',
+  dateDisplay: 'Minggu, 20 Desember 2026',
+  // Waktu WIB (+07:00), dipakai untuk schema Event Google & hitung mundur
+  start: '2026-12-20T10:00:00+07:00',
+  end: '2026-12-20T22:00:00+07:00',
+  timeDisplay: '10.00 – 22.00 WIB',
+  // Contoh: { time: '10.00', what: 'Pembukaan & potong pita' }
+  rundown: [] as { time: string; what: string }[],
+  // Contoh: 'Gratis masuk untuk anak di bawah 3 tahun'
+  promos: [] as string[],
+  // Harga tiket termurah dalam Rupiah (angka saja, mis. 35000). 0 = belum diumumkan.
+  ticketPrice: 0,
 };
 
 // Penanda versi yang berganti setiap build, agar browser selalu mengambil gambar terbaru
@@ -153,7 +177,7 @@ export const tenantCriteria = [
 
 export const timeline = [
   { when: 'Sekarang', what: 'Pendaftaran, kurasi & fit-out tenant' },
-  { when: 'Q4 2026', what: 'Soft opening' },
+  { when: '20 Des 2026', what: 'Grand opening' },
   { when: 'Desember 2026', what: 'Musim liburan akhir tahun' },
 ];
 
@@ -209,15 +233,19 @@ export const releasedEpisodes = () => lumiEpisodes.filter((e) => youtubeId(e.you
 export const faqs = [
   {
     q: 'Kapan Banyuwangi Nature Adventure buka?',
-    a: 'BNA dijadwalkan soft opening pada kuartal IV 2026. Tanggal pasti akan diumumkan melalui WhatsApp dan media sosial Pancoran Group.',
+    a: 'Grand opening Banyuwangi Nature Adventure diselenggarakan pada Minggu, 20 Desember 2026, di Genteng, Banyuwangi. Info acara dan promo pembukaan ada di halaman Grand Opening dan WhatsApp kami.',
+  },
+  {
+    q: 'Apakah BNA sama dengan Banyuwangi Night Amazing?',
+    a: 'Ya. Kawasan yang sebelumnya dikenal sebagai Banyuwangi Night Amazing kini bertransformasi menjadi Banyuwangi Nature Adventure, dengan konsep baru wisata siang dan malam: Playland ber-AC, waterpark, taman cahaya, dan kuliner.',
   },
   {
     q: 'Jam berapa BNA buka?',
-    a: 'Sesi siang pukul 10.00–16.00 dan sesi malam pukul 17.00–22.00. Jam operasional dapat menyesuaikan selama masa soft opening.',
+    a: 'Sesi siang pukul 10.00–16.00 dan sesi malam pukul 17.00–22.00. Jam operasional dapat menyesuaikan selama masa pembukaan.',
   },
   {
     q: 'Berapa harga tiket masuk?',
-    a: 'Harga tiket akan diumumkan menjelang soft opening. Hubungi kami lewat WhatsApp untuk info terbaru dan harga rombongan.',
+    a: 'Harga tiket diumumkan menjelang grand opening 20 Desember 2026. Hubungi kami lewat WhatsApp untuk info terbaru dan harga rombongan.',
   },
   {
     q: 'Apakah cocok untuk anak-anak?',
