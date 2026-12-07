@@ -61,16 +61,18 @@ const nav = [
 
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
 
-    <!-- Google Analytics 4 (properti Pancoran Group) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MJ5ENQJ1DD" is:inline></script>
-    <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-MJ5ENQJ1DD');
-    </script>
+    <!-- Google Tag Manager (container BNA: GTM-MNBZMBKB → GA4 G-8056CQY5NC) -->
+    <script is:inline>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-MNBZMBKB');</script>
+    <!-- End Google Tag Manager -->
   </head>
   <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MNBZMBKB" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
     <a href="#konten" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] btn-primary">Langsung ke konten</a>
 
     <!-- ============ HEADER ============ -->
@@ -201,10 +203,10 @@ const nav = [
       );
       document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 
-      // GA4: catat setiap klik tombol WhatsApp
+      // GTM: catat setiap klik tombol WhatsApp (event dataLayer 'whatsapp_click')
       document.querySelectorAll<HTMLAnchorElement>('[data-wa]').forEach((a) =>
         a.addEventListener('click', () =>
-          (window as any).gtag?.('event', 'whatsapp_click', { brand: 'bna', placement: a.dataset.wa })
+          ((window as any).dataLayer ||= []).push({ event: 'whatsapp_click', brand: 'bna', placement: a.dataset.wa })
         )
       );
     </script>

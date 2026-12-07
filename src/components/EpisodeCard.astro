@@ -76,7 +76,7 @@ const label = `Lumi ${episode.title}`;
       wrap.className = 'relative w-full aspect-video bg-black';
       wrap.append(iframe);
       btn.replaceWith(wrap);
-      (window as any).gtag?.('event', 'lumi_play', { video_id: btn.dataset.ytId });
+      ((window as any).dataLayer ||= []).push({ event: 'lumi_play', video_id: btn.dataset.ytId });
     }, { once: true });
   });
 </script>
