@@ -23,8 +23,9 @@ const eventLd: Record<string, unknown> = {
   eventStatus: 'https://schema.org/EventScheduled',
   eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
   location: { '@type': 'Place', name: site.name, address },
-  image: [abs('/images/hero.webp'), abs('/images/aerial.webp'), abs('/images/kawah-ijen-waterpark.webp')],
+  image: [abs(go.poster), abs('/images/hero.webp'), abs('/images/aerial.webp')],
   organizer: { '@type': 'Organization', name: site.name, url: site.url },
+  performer: go.performers.map((name) => ({ '@type': 'PerformingGroup', name })),
 };
 if (go.ticketPrice > 0) {
   eventLd.offers = {
@@ -33,13 +34,14 @@ if (go.ticketPrice > 0) {
     price: go.ticketPrice,
     priceCurrency: 'IDR',
     availability: 'https://schema.org/InStock',
+    validFrom: '2026-12-01T00:00:00+07:00',
   };
 }
 ---
 
 <Layout
   title="Grand Opening Banyuwangi Nature Adventure, 20 Desember 2026 | Genteng, Banyuwangi"
-  description={`Grand opening Banyuwangi Nature Adventure (dulu Banyuwangi Night Amazing) ${go.dateDisplay}, ${go.timeDisplay} di Genteng, Banyuwangi. Waterpark, Playland ber-AC, taman cahaya, dan promo pembukaan.`}
+  description="Grand opening Banyuwangi Nature Adventure (dulu Banyuwangi Night Amazing), Minggu 20 Desember 2026 mulai 13.00 di Genteng, Banyuwangi. Tiket promo Rp100.000 main sepuasnya, pertunjukan spesial 20–22 Desember."
   image="/images/hero.webp"
   jsonLd={eventLd}
 >
@@ -56,6 +58,12 @@ if (go.ticketPrice > 0) {
       </h1>
       <p class="mt-6 text-xl md:text-3xl font-semibold text-white">{go.dateDisplay}</p>
       <p class="mt-1 text-lg md:text-xl text-white/80">{go.timeDisplay} · {site.location}</p>
+      <p class="mt-4 inline-flex flex-wrap items-baseline gap-x-3 text-white">
+        <span class="text-sm uppercase tracking-[0.2em] text-glow/80">Tiket</span>
+        <s class="text-white/50">Rp{go.ticketPriceNormal.toLocaleString('id-ID')}</s>
+        <span class="text-2xl md:text-3xl font-bold">Rp{go.ticketPrice.toLocaleString('id-ID')}</span>
+        <span class="text-white/80">main sepuasnya</span>
+      </p>
 
       <div id="countdown" class="mt-8 hidden" aria-live="polite">
         <div class="inline-grid grid-cols-4 gap-3 md:gap-4">
@@ -89,44 +97,57 @@ if (go.ticketPrice > 0) {
     </div>
   </section>
 
-  <!-- ============ RUNDOWN & PROMO ============ -->
+  <!-- ============ PROMO + POSTER ============ -->
   <section class="section-padding bg-night-2">
-    <div class="container-main grid lg:grid-cols-2 gap-12">
-      <div>
-        <span class="eyebrow reveal">Rundown</span>
-        <h2 class="mt-4 text-3xl md:text-4xl reveal reveal-delay-1">Acara hari H</h2>
-        {go.rundown.length > 0 ? (
-          <ol class="mt-8 grid gap-4">
-            {go.rundown.map((r) => (
-              <li class="card p-5 flex gap-5">
-                <span class="text-glow font-semibold tabular-nums shrink-0 w-16">{r.time}</span>
-                <span class="text-white/85">{r.what}</span>
-              </li>
-            ))}
-          </ol>
-        ) : (
-          <p class="mt-8 text-white/70">Rundown lengkap segera diumumkan. Hubungi kami lewat WhatsApp agar dikabari lebih dulu.</p>
-        )}
-      </div>
+    <div class="container-main grid lg:grid-cols-2 gap-12 items-center">
       <div>
         <span class="eyebrow reveal">Promo Pembukaan</span>
         <h2 class="mt-4 text-3xl md:text-4xl reveal reveal-delay-1">Khusus grand opening</h2>
-        {go.promos.length > 0 ? (
-          <ul class="mt-8 grid gap-4">
-            {go.promos.map((p) => (
-              <li class="flex gap-3 text-white/85"><span class="text-glow" aria-hidden="true">✓</span>{p}</li>
-            ))}
-          </ul>
-        ) : (
-          <p class="mt-8 text-white/70">Harga tiket dan promo pembukaan segera diumumkan lewat WhatsApp dan media sosial kami.</p>
-        )}
-        <a href={waLinks.grandOpening} target="_blank" rel="noopener noreferrer" data-wa="grand-opening-promo" class="btn-primary mt-8">Kabari Saya Promonya</a>
+        <ul class="mt-8 grid gap-4">
+          {go.promos.map((p) => (
+            <li class="flex gap-3 text-white/85 md:text-lg"><span class="text-glow" aria-hidden="true">✓</span>{p}</li>
+          ))}
+        </ul>
+        <p class="mt-6 text-white/60 text-sm">Jam operasional 08.00–22.00. Pada 20 Desember, BNA dibuka untuk umum mulai pukul 13.00.</p>
+        <div class="mt-8 flex flex-col sm:flex-row gap-4">
+          <a href={waLinks.grandOpening} target="_blank" rel="noopener noreferrer" data-wa="grand-opening-promo" class="btn-primary">Tanya Tiket via WhatsApp</a>
+          <a href={go.instagram} target="_blank" rel="noopener noreferrer" class="btn-ghost">@banyuwanginatureadventure</a>
+        </div>
+      </div>
+      <a href={go.poster} target="_blank" rel="noopener" class="block max-w-md mx-auto lg:ml-auto rounded-3xl overflow-hidden border border-white/10 shadow-2xl shadow-glow/10 reveal" aria-label="Buka poster grand opening ukuran penuh">
+        <img src={go.poster} alt="Poster Grand Opening BNA 20 Desember 2026: umum mulai pukul 13.00, HTM Rp100.000 sepuasnya, special performance 20–22 Desember" class="w-full" loading="lazy" width="768" height="1376" />
+      </a>
+    </div>
+  </section>
+
+  <!-- ============ RUNDOWN ============ -->
+  <section id="rundown" class="section-padding scroll-mt-20">
+    <div class="container-main">
+      <div class="text-center max-w-2xl mx-auto">
+        <span class="eyebrow reveal">Special Performance</span>
+        <h2 class="mt-4 text-3xl md:text-5xl reveal reveal-delay-1">Rundown acara</h2>
+        <p class="mt-4 text-white/70 reveal reveal-delay-2">{go.rangeDisplay}. Jadwal dapat berubah menyesuaikan kondisi di lokasi.</p>
+      </div>
+      <div class="mt-12 grid lg:grid-cols-3 gap-6">
+        {go.rundown.map((d, i) => (
+          <div class:list={['card p-6 md:p-7', i === 0 && 'border-glow/40']}>
+            <h3 class="text-lg md:text-xl text-white">{d.day}</h3>
+            <ol class="mt-5 grid gap-4">
+              {d.items.map((r) => (
+                <li class="flex gap-4 text-sm md:text-base">
+                  <span class="text-glow font-semibold tabular-nums shrink-0 w-12">{r.time}</span>
+                  <span class="text-white/80">{r.what}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))}
       </div>
     </div>
   </section>
 
   <!-- ============ SOROTAN ============ -->
-  <section class="section-padding">
+  <section class="section-padding bg-night-2">
     <div class="container-main">
       <div class="text-center max-w-2xl mx-auto">
         <span class="eyebrow reveal">Yang bisa dinikmati</span>

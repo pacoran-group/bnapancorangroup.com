@@ -47,15 +47,62 @@ export const grandOpening = {
   title: 'Grand Opening Banyuwangi Nature Adventure',
   dateDisplay: 'Minggu, 20 Desember 2026',
   // Waktu WIB (+07:00), dipakai untuk schema Event Google & hitung mundur
-  start: '2026-12-20T10:00:00+07:00',
-  end: '2026-12-20T22:00:00+07:00',
-  timeDisplay: '10.00 – 22.00 WIB',
-  // Contoh: { time: '10.00', what: 'Pembukaan & potong pita' }
-  rundown: [] as { time: string; what: string }[],
-  // Contoh: 'Gratis masuk untuk anak di bawah 3 tahun'
-  promos: [] as string[],
-  // Harga tiket termurah dalam Rupiah (angka saja, mis. 35000). 0 = belum diumumkan.
-  ticketPrice: 0,
+  start: '2026-12-20T13:00:00+07:00',
+  end: '2026-12-22T21:00:00+07:00',
+  timeDisplay: 'Untuk umum mulai pukul 13.00 WIB',
+  rangeDisplay: 'Pertunjukan spesial 20–22 Desember 2026',
+  // Rundown untuk pengunjung (diringkas dari MASTER BREAKDOWN GO BNA - RUNDOWN)
+  rundown: [
+    {
+      day: 'Minggu, 20 Desember · Grand Opening',
+      items: [
+        { time: '13.00', what: 'Pintu dibuka untuk umum' },
+        { time: '13.20', what: 'Noraebang Party bersama komunitas KPOP Banyuwangi' },
+        { time: '15.00', what: 'J-Song, cosplay & LARP showcase bersama MAOU.BWX, ditutup coswalk parade & flash mob' },
+        { time: '16.30', what: 'Six Light Band (lagu Jepang)' },
+        { time: '18.00', what: 'Malam pembukaan: Tari Gandrung & sambutan' },
+        { time: '18.40', what: 'Seremoni peresmian & pemotongan pita, taman cahaya dinyalakan' },
+        { time: '19.05', what: 'Jingle Lumi bersama Serunai' },
+        { time: '19.28', what: 'Gondanglegi feat Lumi: pertunjukan berjalan dari Playground, taman menyala, waterpark, hingga amphitheater' },
+        { time: '20.13', what: 'Serunai' },
+        { time: '20.30', what: 'Janger Krisna Buana di tengah taman menyala' },
+      ],
+    },
+    {
+      day: 'Senin, 21 Desember',
+      items: [
+        { time: '11.00', what: 'Aktivasi anak: bertemu Lumi, badut, sulap & face painting' },
+        { time: '15.00', what: 'Six Light Band (Top 40)' },
+        { time: '16.05', what: 'Six Light x DJ Eka' },
+        { time: '18.05', what: 'DJ Frisca: show bertema fairy tale' },
+        { time: '19.05', what: 'Serunai (2 sesi, hingga 21.00)' },
+      ],
+    },
+    {
+      day: 'Selasa, 22 Desember',
+      items: [
+        { time: '10.00', what: 'Gandrung Terop bersama Divi Art Shop' },
+        { time: '14.00', what: 'Six Light Band' },
+        { time: '16.05', what: 'DJ Eka liquid mix' },
+        { time: '18.05', what: 'Parasirama, band etnik (2 sesi)' },
+        { time: '20.05', what: 'DJ Eka liquid mix, penutupan (hingga 21.00)' },
+      ],
+    },
+  ] as { day: string; items: { time: string; what: string }[] }[],
+  performers: [
+    'KPOP Banyuwangi', 'MAOU.BWX', 'Serunai', 'Saylona', 'Paramawiedya', 'Janger Krisna Buana',
+    'Gondanglegi', 'Six Light', 'DJ Eka', 'Gandrung Terop Divi Art Shop', 'Parasirama',
+  ],
+  promos: [
+    'Harga tiket masuk Rp100.000 (normal Rp200.000)',
+    'Main sepuasnya: Playland, waterpark, dan taman cahaya',
+    'Pertunjukan spesial tiga hari, 20–22 Desember',
+  ],
+  // Harga tiket promo dalam Rupiah (angka saja). 0 = belum diumumkan.
+  ticketPrice: 100000,
+  ticketPriceNormal: 200000,
+  poster: '/images/poster-grand-opening.webp',
+  instagram: 'https://www.instagram.com/banyuwanginatureadventure/',
 };
 
 // Penanda versi yang berganti setiap build, agar browser selalu mengambil gambar terbaru
@@ -64,7 +111,7 @@ const assetVersion = Date.now().toString(36);
 export const img = (name: string) => `/images/${name}.webp?v=${assetVersion}`;
 
 export const hours = [
-  { label: 'Sesi Siang', value: '10.00 – 16.00' },
+  { label: 'Sesi Siang', value: '08.00 – 16.00' },
   { label: 'Sesi Malam', value: '17.00 – 22.00' },
 ];
 
@@ -241,11 +288,11 @@ export const faqs = [
   },
   {
     q: 'Jam berapa BNA buka?',
-    a: 'Sesi siang pukul 10.00–16.00 dan sesi malam pukul 17.00–22.00. Jam operasional dapat menyesuaikan selama masa pembukaan.',
+    a: 'BNA buka pukul 08.00–22.00: sesi siang 08.00–16.00 dan sesi malam 17.00–22.00. Pada hari grand opening, 20 Desember 2026, BNA dibuka untuk umum mulai pukul 13.00. Jam operasional dapat menyesuaikan selama masa pembukaan.',
   },
   {
     q: 'Berapa harga tiket masuk?',
-    a: 'Harga tiket diumumkan menjelang grand opening 20 Desember 2026. Hubungi kami lewat WhatsApp untuk info terbaru dan harga rombongan.',
+    a: 'Harga tiket masuk normal Rp200.000. Selama promo grand opening, harga tiket Rp100.000 dan pengunjung bisa main sepuasnya. Hubungi kami lewat WhatsApp untuk info terbaru dan harga rombongan.',
   },
   {
     q: 'Apakah cocok untuk anak-anak?',
