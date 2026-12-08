@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Twibbon Grand Opening BNA – 20 Desember 2026</title>
+  <meta name="description" content="Pasang twibbon Grand Opening Banyuwangi Nature Adventure (BNA), 20 Desember 2026. Foto diproses di perangkatmu, tidak diunggah ke server.">
+  <meta name="theme-color" content="#12204a">
+  <meta property="og:title" content="Twibbon Grand Opening BNA – 20 Desember 2026">
+  <meta property="og:description" content="Ayo ramaikan Grand Opening Banyuwangi Nature Adventure! Pasang twibbon-mu sekarang.">
+  <meta property="og:image" content="https://bnapancorangroup.com/opening/assets/frame.webp">
+  <meta property="og:url" content="https://bnapancorangroup.com/opening/">
+  <link rel="canonical" href="https://bnapancorangroup.com/opening/">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" href="/icon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <link rel="preload" href="/opening/assets/frame.webp" as="image">
+  <link rel="stylesheet" href="/opening/style.css">
+  <!-- Google Tag Manager (container BNA: GTM-NL2W3MV5 → GA4 G-8056CQY5NC) -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-NL2W3MV5');</script>
+  <!-- End Google Tag Manager -->
+</head>
+<body>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NL2W3MV5" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <canvas id="bg3d" aria-hidden="true"></canvas>
+
+  <main class="wrap">
+    <header class="hero">
+      <p class="eyebrow">Banyuwangi Nature Adventure</p>
+      <h1>Twibbon <span>Grand Opening</span></h1>
+      <p class="date">Minggu, 20 Desember 2026</p>
+      <div class="countdown" id="countdown" aria-live="off">
+        <div><b id="cdD">--</b><span>Hari</span></div>
+        <div><b id="cdH">--</b><span>Jam</span></div>
+        <div><b id="cdM">--</b><span>Menit</span></div>
+        <div><b id="cdS">--</b><span>Detik</span></div>
+      </div>
+      <p class="countdown-done" id="countdownDone" hidden>🎉 Hari ini Grand Opening BNA! 🎉</p>
+    </header>
+
+    <section class="editor">
+      <div class="stage" id="stage">
+        <canvas id="canvas" width="1125" height="2000" aria-label="Pratinjau twibbon"></canvas>
+        <button class="pick-overlay" id="pickOverlay" type="button">
+          <span class="plus">+</span>
+          <span>Pilih foto kamu</span>
+        </button>
+      </div>
+
+      <div class="panel">
+        <input type="file" id="file" accept="image/*" hidden>
+        <button class="btn primary" id="btnPick" type="button">📷 Pilih Foto</button>
+
+        <div class="controls" id="controls" hidden>
+          <p class="hint">Geser foto untuk mengatur posisi. Cubit atau scroll untuk zoom.</p>
+          <label class="field">
+            <span>Nama kamu <small>(opsional)</small></span>
+            <input type="text" id="name" maxlength="28" placeholder="Tulis namamu" autocomplete="name">
+          </label>
+          <label class="row">
+            <span>Zoom</span>
+            <input type="range" id="zoom" min="0.3" max="4" step="0.01" value="1">
+          </label>
+          <label class="row">
+            <span>Putar</span>
+            <input type="range" id="rotate" min="-180" max="180" step="1" value="0">
+          </label>
+          <div class="row buttons">
+            <button class="btn ghost" id="btnReset" type="button">↺ Atur ulang</button>
+            <button class="btn ghost" id="btnChange" type="button">Ganti foto</button>
+          </div>
+          <button class="btn gold" id="btnDownload" type="button">⬇ Unduh Twibbon</button>
+          <button class="btn ghost" id="btnShare" type="button" hidden>↗ Bagikan</button>
+        </div>
+
+        <div class="caption">
+          <div class="caption-head">
+            <h2>Caption</h2>
+            <button class="btn small" id="btnCopy" type="button">Salin</button>
+          </div>
+          <textarea id="captionText" rows="7" readonly>🎉 GRAND OPENING Banyuwangi Nature Adventure (BNA)! 🎉
+
+Catat tanggalnya: Minggu, 20 Desember 2026 📅
+Petualangan alam, wahana air, dan keseruan untuk seluruh keluarga menanti di Banyuwangi!
+
+Yuk pasang twibbon-mu di bnapancorangroup.com/opening 💙
+
+#BNAGrandOpening #BanyuwangiNatureAdventure #Banyuwangi</textarea>
+        </div>
+
+        <p class="privacy">🔒 Foto kamu diproses langsung di perangkat ini dan tidak pernah diunggah ke server.</p>
+      </div>
+    </section>
+
+    <footer class="foot"><a href="/grand-opening">Info Grand Opening</a> · © 2026 BNA Pancoran Group</footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/opening/bg3d.js"></script>
+  <script type="module" src="/opening/app.js"></script>
+</body>
+</html>

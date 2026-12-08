@@ -12,6 +12,7 @@ Dibangun dengan Astro (situs statis) + Tailwind CSS, dan di-deploy otomatis ke J
 | `/` | `src/pages/index.astro` | Beranda: hero, zona Siang/Malam, Kawah Ijen, peta, kuliner, event, info, FAQ |
 | `/kemitraan` | `src/pages/kemitraan.astro` | Untuk calon tenant F&B |
 | `/event` | `src/pages/event.astro` | Sewa venue / Garden Party |
+| `/opening` | `public/opening/` | Twibbon Grand Opening (HTML/JS statis, foto diproses di browser) |
 | `/lumi` | `src/pages/lumi.astro` | Serial YouTube 12 episode maskot Lumi |
 | `/404` | `src/pages/404.astro` | Halaman tidak ditemukan |
 

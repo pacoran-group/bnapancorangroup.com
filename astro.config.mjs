@@ -7,7 +7,7 @@ export default defineConfig({
   site: 'https://bnapancorangroup.com',
   output: 'static',
   trailingSlash: 'ignore',
-  integrations: [sitemap()],
+  integrations: [sitemap({ customPages: ['https://bnapancorangroup.com/opening/'] })],
   vite: {
     plugins: [tailwindcss()],
   },
