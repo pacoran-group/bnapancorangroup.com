@@ -27,7 +27,9 @@ if (renderer) {
   scene.add(rim);
 
   const isSmall = innerWidth < 700;
-  const COUNT = isSmall ? 140 : 260;
+  // Pengunjung dengan "kurangi animasi" tetap melihat konfeti, tapi lebih sedikit dan lebih pelan.
+  const COUNT = reduceMotion ? (isSmall ? 60 : 110) : (isSmall ? 140 : 260);
+  const SPEED = reduceMotion ? 0.4 : 1;   // kecepatan jatuh & putar
   const BURST = 160;
   const TOTAL = COUNT + BURST;
 
@@ -95,7 +97,7 @@ if (renderer) {
 
   function frame(now) {
     timer.update(now);
-    const dt = Math.min(timer.getDelta(), 0.05);
+    const dt = Math.min(timer.getDelta(), 0.05) * SPEED;
     t += dt;
     for (let i = 0; i < TOTAL; i++) {
       const p = parts[i];
@@ -116,13 +118,10 @@ if (renderer) {
     renderer.render(scene, camera);
   }
 
-  if (reduceMotion) {
-    frame(0); // single static frame
-    window.confettiBurst = undefined;
-  } else {
-    renderer.setAnimationLoop(frame);
-    // pause when tab hidden to save battery
-    document.addEventListener('visibilitychange', () =>
-      renderer.setAnimationLoop(document.hidden ? null : frame));
-  }
+  // Mode kurangi animasi: tanpa ledakan konfeti saat unduh.
+  if (reduceMotion) window.confettiBurst = undefined;
+  renderer.setAnimationLoop(frame);
+  // pause when tab hidden to save battery
+  document.addEventListener('visibilitychange', () =>
+    renderer.setAnimationLoop(document.hidden ? null : frame));
 }
